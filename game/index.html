@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebun Empat Musim 🌻</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>🌻 Kebun Empat Musim</h1>
+    <div class="stats">
+      <span id="coins" class="pill">🪙 30</span>
+      <span id="day" class="pill">🌸 Semi · Hari 1/40</span>
+      <span id="level" class="pill">⭐ Lv 1</span>
+      <span id="target" class="target">🎯 Target: 30/500 koin</span>
+    </div>
+    <div class="xpwrap"><div id="xpbar"></div><span id="xptext">XP 0/20</span></div>
+  </header>
+
+  <main>
+    <section id="garden-wrap">
+      <canvas id="garden" width="720" height="560"></canvas>
+      <p id="hint">Klik bed untuk aksi pintar: cangkul → tanam → siram → panen. Atau pilih alat di bawah.</p>
+      <div id="tools">
+        <button data-tool="smart" data-hint="Aksi pintar: klik bed, game yang memilih aksi yang tepat." class="selected">✨ Pintar (1)</button>
+        <button data-tool="hoe" data-hint="Cangkul: siapkan bed kosong untuk ditanam.">⛏️ Cangkul (2)</button>
+        <button data-tool="water" data-hint="Siram: tanaman yang disiram tumbuh tiap hari.">💧 Siram (3)</button>
+        <button data-tool="harvest" data-hint="Panen: petik tanaman matang (tahap 5) jadi koin.">🧺 Panen (4)</button>
+      </div>
+      <div class="row">
+        <button id="endday" class="big">🌙 Akhiri Hari (Spasi)</button>
+        <button id="mute">🔊 Suara nyala</button>
+        <button id="restart">🔄 Ulangi</button>
+        <button id="help">❓ Cara Main</button>
+      </div>
+      <div id="helpbox" style="display:none">
+        <b>Cara main:</b> 24 bed, 4 musim × 10 hari (40 hari). Cangkul bed kosong, pilih benih lalu tanam,
+        siram setiap hari supaya tumbuh (musim favorit tanaman = tumbuh 2× lebih cepat). Hujan menyiram gratis.
+        Panen tanaman matang untuk koin. Selesaikan misi untuk bonus, naik level untuk membuka benih baru.
+        Capai <b>500 koin</b> sebelum hari ke-40 untuk jadi <b>Master Gardener 👑</b>.
+        Tanaman: Wortel 🥕, Tomat 🍅, Jagung 🌽 (Lv 2), Stroberi 🍓 (Lv 3), Labu 🎃 (Lv 4).
+      </div>
+    </section>
+
+    <aside>
+      <h2>🛒 Toko Benih</h2>
+      <p class="sub">Klik benih untuk memilih, lalu klik bed yang sudah dicangkul.</p>
+      <div id="shop"></div>
+      <h2>💰 Beli Benih</h2>
+      <div id="buy"></div>
+      <h2>🎯 Misi</h2>
+      <ul id="missions"></ul>
+      <h2>📜 Kejadian</h2>
+      <ul id="log"></ul>
+    </aside>
+  </main>
+
+  <footer>Musim favorit: Wortel 🌸☀️🍂 · Tomat 🌸☀️ · Jagung ☀️ · Stroberi 🌸🍂 · Labu 🍂 — Dibuat untuk make.fun “Make the best gardening game”.</footer>
+</div>
+
+<div id="overlay" style="display:none">
+  <div class="card">
+    <h2 id="overlay-title"></h2>
+    <p id="overlay-text"></p>
+    <button id="overlay-restart" class="big">🔄 Main Lagi</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

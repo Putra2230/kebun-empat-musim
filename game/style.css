@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f2f7e9; color: #2c3a1e; }
+#app { max-width: 1180px; margin: 0 auto; padding: 12px 16px 24px; }
+header h1 { margin: 4px 0 8px; font-size: 28px; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill { background: #fff; border: 2px solid #cfe3b8; border-radius: 999px; padding: 6px 12px; font-weight: 700; }
+.target { background: #fff7d6; border: 2px solid #e8c93d; border-radius: 999px; padding: 6px 12px; font-weight: 700; }
+.target.won { background: #ffe98a; border-color: #d4a017; }
+.xpwrap { position: relative; height: 18px; background: #dce8cc; border-radius: 999px; margin-top: 8px; overflow: hidden; }
+#xpbar { height: 100%; width: 0%; background: linear-gradient(90deg, #8bc34a, #4caf50); transition: width .3s; }
+#xptext { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #23400f; }
+main { display: flex; gap: 16px; margin-top: 12px; align-items: flex-start; }
+#garden-wrap { flex: 1 1 720px; min-width: 0; }
+#garden { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 4px 18px rgba(60, 90, 30, .25); display: block; background: #79c25f; }
+#hint { min-height: 20px; margin: 8px 2px; font-size: 14px; }
+#tools { display: flex; flex-wrap: wrap; gap: 8px; }
+#tools button, .row button, .buy, .seed { cursor: pointer; border: 2px solid #b9d39a; background: #fff; border-radius: 10px; padding: 8px 12px; font-size: 14px; font-weight: 600; color: #2c3a1e; }
+#tools button.selected, .seed.selected { background: #ffe98a; border-color: #d4a017; }
+#tools button:hover, .row button:hover, .buy:hover:not(:disabled), .seed:hover:not(.locked) { border-color: #6da344; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.big { background: #4caf50 !important; color: #fff !important; border-color: #388e3c !important; font-size: 15px !important; }
+.big:disabled { opacity: .5; cursor: default; }
+#helpbox { margin-top: 10px; background: #fff; border: 2px solid #cfe3b8; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.5; }
+aside { flex: 0 0 300px; background: #fff; border: 2px solid #dce8cc; border-radius: 14px; padding: 12px 14px; }
+aside h2 { margin: 10px 0 6px; font-size: 16px; }
+aside h2:first-child { margin-top: 0; }
+.sub { font-size: 13px; color: #5c6b4a; margin: 0 0 8px; }
+#shop, #buy { display: flex; flex-direction: column; gap: 6px; }
+.seed { text-align: left; }
+.seed.locked, .buy.locked { opacity: .55; }
+.buy:disabled { opacity: .45; cursor: default; }
+#missions, #log { margin: 4px 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+#missions li { margin-bottom: 4px; }
+#log li { color: #4a5a35; }
+footer { margin-top: 14px; font-size: 12px; color: #6b7c55; text-align: center; }
+#overlay { position: fixed; inset: 0; background: rgba(20, 40, 10, .55); display: flex; align-items: center; justify-content: center; z-index: 10; }
+#overlay .card { background: #fffdf0; border-radius: 16px; padding: 28px 32px; text-align: center; max-width: 440px; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+#overlay h2 { margin: 0 0 10px; font-size: 26px; }
+#overlay p { line-height: 1.5; }
+@media (max-width: 900px) { main { flex-direction: column; } aside { flex-basis: auto; width: 100%; } }
